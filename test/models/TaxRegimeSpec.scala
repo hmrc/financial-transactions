@@ -36,4 +36,21 @@ class TaxRegimeSpec extends SpecBase {
       vatRegime.regimeType shouldBe "VATC"
     }
   }
+
+  "The CclRegime" should {
+
+    val cclRegime = CclRegime("XACCL0000100001")
+
+    "have the correct regimeId type of 'ZCCL'" in {
+      cclRegime.idType shouldBe "ZCCL"
+    }
+
+    "have the correct regimeId value of 'XACCL0000100001'" in {
+      cclRegime.id shouldBe "XACCL0000100001"
+    }
+
+    "have the correct regimeType of 'CCL'" in {
+      cclRegime.regimeType shouldBe "CCL"
+    }
+  }
 }

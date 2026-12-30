@@ -26,3 +26,8 @@ case class VatRegime(id: String) extends TaxRegime {
   override val idType = "VRN"
   override val regimeType = "VATC"
 }
+
+case class CclRegime(id: String) extends TaxRegime {
+  override val idType = "ZCCL"
+  override val regimeType = "CCL"
+}

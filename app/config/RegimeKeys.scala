@@ -18,4 +18,5 @@ package config
 
 object RegimeKeys {
   val VAT = "VAT"
+  val CCL = "CCL"
 }
