@@ -109,6 +109,12 @@ trait ComponentSpecBase extends TestSuite with CustomMatchers
     }
   }
 
+  object DirectDebitMandate {
+    def get(uri: String): WSResponse = await(buildClient(uri).get())
+    def getDirectDebitMandate(regime: String, id: String): WSResponse =
+      get(s"/financial-transactions/direct-debit-mandate/$regime/$id")
+  }
+
   def isAuthorised(authorised: Boolean = true): StubMapping = {
     if(authorised){
       Given("I wiremock stub an authorised user response")

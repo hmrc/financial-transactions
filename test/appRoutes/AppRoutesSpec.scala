@@ -85,4 +85,13 @@ class AppRoutesSpec extends SpecBase {
       }
     }
   }
+
+  "The reverse route for DirectDebitMandateController.getDirectDebitMandate" should {
+
+    val expected = "/financial-transactions/direct-debit-mandate/ccl/XACCL0000100001"
+
+    s"have the route '$expected'" in {
+      controllers.routes.DirectDebitMandateController.getDirectDebitMandate("ccl", "XACCL0000100001").url shouldBe expected
+    }
+  }
 }

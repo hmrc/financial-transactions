@@ -26,4 +26,10 @@ class RegimeKeysSpec extends SpecBase {
     }
   }
 
+  "The CCL key" should {
+    "have the value 'CCL'" in {
+      RegimeKeys.CCL shouldBe "CCL"
+    }
+  }
+
 }

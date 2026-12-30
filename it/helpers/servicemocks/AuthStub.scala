@@ -16,6 +16,7 @@
 
 package helpers.servicemocks
 
+import com.github.tomakehurst.wiremock.client.WireMock.{aResponse, post, stubFor, urlEqualTo}
 import com.github.tomakehurst.wiremock.stubbing.StubMapping
 import helpers.WiremockHelper
 import play.api.http.Status
@@ -29,4 +30,9 @@ object AuthStub {
 
   def stubUnauthorised(): StubMapping =
     WiremockHelper.stubPost(postAuthoriseUrl, Status.UNAUTHORIZED, """{"externalId": "1234"}""")
+
+  def stubNoActiveSession(): StubMapping =
+    stubFor(post(urlEqualTo(postAuthoriseUrl)).willReturn(aResponse()
+      .withStatus(Status.UNAUTHORIZED)
+      .withHeader("WWW-Authenticate", "MDTP detail=\"MissingBearerToken\"")))
 }
